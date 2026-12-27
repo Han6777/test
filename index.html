@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haii Ehaa — New Year Surprise</title>
+
+<style>
+:root {
+  --purple: #76549a;
+  --lavender: #cbb4e8;
+  --pale: #f5effb;
+  --cream: #fffaf2;
+  --ink: #443451;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  color: var(--pale);
+  background:
+    radial-gradient(circle at 20% 15%, #674a82, transparent 32%),
+    radial-gradient(circle at 80% 80%, #4a315e, transparent 35%),
+    linear-gradient(145deg, #1d142b, #342044, #21152f);
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 75px 18px 35px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.page.active {
+  display: flex;
+  animation: fadeIn .7s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel {
+  width: min(720px, 100%);
+}
+
+h1 {
+  font-weight: normal;
+  color: white;
+  line-height: 1.2;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 8vw, 4.5rem);
+  margin: 25px 0;
+  text-shadow: 0 5px 25px #c6a5f777;
+}
+
+.subtitle {
+  color: #e7d9f2;
+  line-height: 1.8;
+  margin: 20px auto;
+}
+
+.eyebrow {
+  font: 11px Arial;
+  letter-spacing: 4px;
+  color: #d7c3ed;
+  text-transform: uppercase;
+}
+
+.main-btn {
+  border: 1px solid #eadcf5;
+  background: linear-gradient(135deg, #b99bd8, #8061a0);
+  color: #241632;
+  border-radius: 30px;
+  padding: 13px 25px;
+  margin: 10px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 25px #120b1d55;
+}
+
+.back-btn {
+  background: #ffffff12;
+  color: white;
+}
+
+/* Falling numbers */
+
+.number-rain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.falling-number {
+  position: absolute;
+  top: -60px;
+  color: #e7d5ff;
+  text-shadow: 0 0 14px #d6b5ff;
+  font: 600 22px Arial;
+  letter-spacing: 3px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+/* Stars */
+
+.star {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: .2;
+    transform: scale(.5);
+  }
+}
+
+/* Envelope */
+
+.letter-stage {
+  margin: 35px auto;
+}
+
+.envelope-wrap {
+  width: min(330px, 85vw);
+  height: 210px;
+  margin: 25px auto;
+  position: relative;
+  filter: drop-shadow(0 18px 25px #10091c88);
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #fff9ef, #e8d9ef);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(140deg, transparent 49.5%, #d8c5e4 50%, transparent 50.5%),
+    linear-gradient(40deg, transparent 49.5%, #eee1ed 50%, transparent 50.5%);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 60%;
+  background: #c6afd9;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 1s;
+  z-index: 4;
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #8962a8;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  color: white;
+  transition: opacity .4s;
+}
+
+.letter-paper {
+  position: absolute;
+  z-index: 2;
+  left: 7%;
+  width: 86%;
+  height: 90%;
+  bottom: -80%;
+  background: var(--cream);
+  transition: bottom 1s ease .35s;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.envelope.open .letter-paper {
+  bottom: 8%;
+}
+
+.slider-row {
+  width: min(330px, 85vw);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: auto;
+  padding: 10px;
+  border: 1px solid #ffffff55;
+  border-radius: 30px;
+  background: #ffffff15;
+  font: 11px Arial;
+}
+
+.slider-row input {
+  flex: 1;
+  accent-color: #d8b9f2;
+}
+
+.letter-content {
+  display: none;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 25px;
+  margin: 25px auto;
+  text-align: left;
+  line-height: 1.85;
+  max-height: 65vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 55px #10091c66;
+}
+
+.letter-content.show {
+  display: block;
+  animation: letterReveal .9s ease;
+}
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.letter-content h2 {
+  text-align: center;
+  color: #795b91;
+  margin-bottom: 20px;
+}
+
+.letter-content p {
+  margin-bottom: 16px;
+  white-space: pre-line;
+}
+
+/* Video frame */
+
+.video-frame {
+  padding: 10px;
+  border-radius: 28px;
+  background: linear-gradient(
+    135deg,
+    #f2e4ff,
+    #a985c9,
+    #e8d6f6,
+    #76518f
+  );
+  box-shadow: 0 20px 65px #10091c99;
+  margin: 25px auto;
+}
+
+.video-inner {
+  border: 2px solid #4c315e;
+  border-radius: 19px;
+  overflow: hidden;
+  background: black;
+}
+
+video {
+  width: 100%;
+  display: block;
+  max-height: 65vh;
+}
+
+@media(max-width:480px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+}
+</style>
+</head>
+<body>
