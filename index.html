@@ -333,3 +333,365 @@ video {
 </style>
 </head>
 <body>
+
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<button id="musicToggle" class="main-btn"
+style="position:fixed;top:12px;right:10px;z-index:50">
+♫ Music On
+</button>
+
+<div id="numberRain" class="number-rain"></div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+<div class="panel">
+
+<div class="eyebrow">A little surprise • December 2026</div>
+
+<h1 class="hero-title">
+HAII EHAAA<br>
+SURPRISEEE<br>
+FORR YOUUR<br>
+NEW YEAR ♡
+</h1>
+
+<p class="subtitle">
+Before 2026 becomes a memory,
+I made a little something just for you.
+</p>
+
+<button class="main-btn" onclick="goToPage(2)">
+OPEN YOUR SURPRISE →
+</button>
+
+</div>
+</section>
+
+<!-- PAGE 2: LETTER -->
+<section class="page" id="page2">
+<div class="panel">
+
+<div class="eyebrow">A little something from Hanni</div>
+
+<h1 style="font-size:2rem;margin:20px">
+To My Dearest Ehaa ♡
+</h1>
+
+<p class="subtitle">
+A letter, written with sincerity.
+</p>
+
+<div class="letter-stage" id="letterStage">
+
+<div class="envelope-wrap">
+<div class="envelope" id="envelope">
+
+<div class="letter-paper"></div>
+<div class="envelope-flap"></div>
+<div class="seal">♡</div>
+
+</div>
+</div>
+
+<div class="slider-row" id="sliderRow">
+<span>SLIDE TO OPEN</span>
+<input type="range" min="0" max="100"
+value="0" id="openSlider">
+<span>♡</span>
+</div>
+
+</div>
+
+<article class="letter-content" id="letterContent">
+
+<h2>To My Dearest Ehaa ♡</h2>
+
+<p>Haii my girl Ehaa 🤍
+
+Terima kasih sebab sudi buka surat ini untuk baca yaa hihi.</p>
+
+<p>
+disebabkan di hadapan kita, adanya SPM, so terpaksa kita hentikan percintaan kita yang berjalan selama 140 hari, hanni hormati apa yang ehaa buat keputusan ini, dan saya jugak faham situasi dan agama awak, kita bukan mcm orang lain, kita masih sayang antara satu sama lain, tapi kita simpan dulu ya status cinta, sebab mcm awk kata maksiat dengan ilmu tak boleh bersatu. hannii hormati agama ehaa, hannii hormati keputusan awak, hanni hormati awak ehaa, soo it's okayy ehaa i got youu (tanda tangan love)
+
+terima kasih ehaa, sebab masih layan saya dengan baik walaupun kita hentikan status cinta ini, saya jugak takkan give up dengan awak ehaa, kita masih akan sama sama menghadapi SPM ini, kita sama sama hadapi okeiyyy, i promise i will help you to upgrade your result, and i won't let you feel alonee ehaa... 
+terima kasihh banyak banyak ehaa, sebab sayang saya dan percaya sayaa, sayaa takkan tinggal awak okeiyy ehaaa, becuse i really really love you so much. terima kasih ehaa, sebab buat keputusan yang dapat menjaga kepentingan awak, sayaa tak salahkan awak ehaa, sebab itu agama awak ehaa, i also fell sorry because everything began bcs of mee, terima kasih sebab buat keputusan yang terbaik supaya boleh capai apaa yang ehaa ingin kann okeiyy, hannii still heree ehaa, everytime, everywhere. 
+
+i am so sorry for what i do to you that make you mad and sad ehaa, i will still choose youu, as my life partner until i die...... 
+
+lehaa, semangattt okeiyyy forr SPM, road to spm, not easyy, but you are not alone ehaa, i am withh you ehaaa. apaa apaa tanyaa sayaaa sayaa bolehh tolongg awakk, kalau saya tak boleh tolongg awak kita kaji sama sama share idea masing masing cari jalan untuk selesaikannya okeiyy? kalau rasaa stressss, jangann pendammm okeiyyy, chatt jee sayaa okeiyy, jangan pendamm sampaii sendiri tak boleh tahann yaa ehaaa. 
+
+jagaa dirii okeiyy ehaaa, makann, minumm jangann tinggal, solatt jangann tinggal, sayaa tauu awakk takkann. kitaa makann minumm, macamm solatt jugakk ehaaa, jangann tinggal okeiyy, penatt rehatt sekejapp, satuu lagii palingg pentinggg, tidurr awall yaa ehaaa, supayaa meningkatakn ingatann awakk ehaaa!
+
+LAST BUT NOT LEAST,  SELAMAT TAHUN BARUUUU EHAAAAA YEAYYY YEAYY , NEW YEAR NEW CHALLENGE YAAAAA, semogaaaa kehidupann ehaaaa diberikan ketengann selamanyaa, takk jumpaa orangg jahattt, takk jumpaaa ujiannn yangg sangatt mengecamm, sekiranyaa jumpaa masalah, semogaa ehaa diberikan kesabaran untuk menyelesaikannnyaaa, semogaa ehaa hannii sihattt selaluuuu yaaaa, ingatt, neverrr give up on your jorneyy ehaaa, i believeee you cann do better than you thinkkk, i will alwaysss proud of you of what you doo ehaaa comeii. SEMANGATTT EHAA 2027, OUR CODEE, DON'T FORGETT, 17261 YAAAA. 
+
+GOODLUCKK MY EHAA, ROAD TO STRAIGHTT A+, SEMANGATTT SEMANGATTTT CAIYOKKKK CAIYOKKK OKEIYY!!!!!!!!!!!!!!! 
+
+from your little man 
+----- hannii</p>
+
+<p style="text-align:right">
+From your little man,<br>
+<b>— Hannii ♡</b>
+</p>
+
+</article>
+
+<div id="letterNav" style="display:none">
+<button class="main-btn" onclick="resetLetter()">
+READ AGAIN
+</button>
+<button class="main-btn" onclick="goToPage(3)">
+NEXT →
+</button>
+</div>
+
+<div id="letterBack">
+<button class="main-btn back-btn"
+onclick="goToPage(1)">← BACK</button>
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+<div class="panel">
+
+<div class="eyebrow">A few wishes for your next chapter</div>
+
+<h1 class="hero-title">
+Things I Wish<br>For You in 2027
+</h1>
+
+<p class="subtitle">
+Ehaa, I hope this year brings you:
+<br><br>
+✧ Good health and happiness.<br>
+✧ Strength and patience.<br>
+✧ Confidence in yourself.<br>
+✧ Wonderful SPM results.<br>
+✧ More reasons to be proud.
+</p>
+
+<button class="main-btn back-btn"
+onclick="goToPage(2)">← BACK</button>
+
+<button class="main-btn"
+onclick="goToPage(4)">NEXT →</button>
+
+</div>
+</section>
+
+<!-- PAGE 4: VIDEO -->
+<section class="page" id="page4">
+<div class="panel">
+
+<div class="eyebrow">A little film of our 2026</div>
+
+<h1 class="hero-title">Our 2026 Film</h1>
+
+<p class="subtitle">
+Some moments are worth keeping close.
+</p>
+
+<div class="video-frame">
+<div class="video-inner">
+
+<video id="memoryVideo" controls playsinline>
+<source src="memories.mp4" type="video/mp4">
+Your browser does not support video.
+</video>
+
+</div>
+</div>
+
+<p class="subtitle">
+A YEAR WORTH REMEMBERING ✧
+</p>
+
+<button class="main-btn back-btn"
+onclick="goToPage(3)">← BACK</button>
+
+<button class="main-btn"
+onclick="goToPage(5)">NEXT →</button>
+
+</div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+<div class="panel">
+
+<div class="eyebrow">A new chapter begins</div>
+
+<h1 class="hero-title">
+HAPPY NEW YEAR,<br>EHAAA ♡
+</h1>
+
+<p class="subtitle">
+May 2027 be a year of growth,
+courage and achievements.
+</p>
+
+<h1 class="hero-title">17261</h1>
+
+<p class="subtitle">
+Keep going, Ehaa.
+Good luck for SPM 2027.
+<br>
+ROAD TO STRAIGHT A+!
+</p>
+
+<button class="main-btn back-btn"
+onclick="goToPage(4)">← BACK TO THE FILM</button>
+
+</div>
+</section>
+
+
+const pages = document.querySelectorAll(".page");
+
+function goToPage(n) {
+  pages.forEach(page => page.classList.remove("active"));
+
+  document.getElementById("page" + n)
+    .classList.add("active");
+
+  window.scrollTo(0, 0);
+
+  const video = document.getElementById("memoryVideo");
+
+  if (n !== 4 && !video.paused) {
+    video.pause();
+  }
+}
+
+/* FALLING NUMBERS */
+
+const numbers = ["17261", "0708", "520", "1314"];
+const rain = document.getElementById("numberRain");
+
+for (let i = 0; i < 24; i++) {
+  const number = document.createElement("span");
+
+  number.className = "falling-number";
+  number.textContent = numbers[i % 4];
+
+  number.style.left = Math.random() * 95 + "%";
+  number.style.animationDuration =
+    (7 + Math.random() * 9) + "s";
+
+  number.style.animationDelay =
+    (-Math.random() * 12) + "s";
+
+  rain.appendChild(number);
+}
+
+/* LETTER SLIDER */
+
+const slider = document.getElementById("openSlider");
+const envelope = document.getElementById("envelope");
+
+const letterStage = document.getElementById("letterStage");
+const letterContent = document.getElementById("letterContent");
+
+slider.addEventListener("input", () => {
+
+  if (Number(slider.value) >= 96) {
+
+    envelope.classList.add("open");
+
+    document.getElementById("sliderRow").style.opacity = "0";
+
+    setTimeout(() => {
+
+      letterStage.style.display = "none";
+
+      letterContent.classList.add("show");
+
+      document.getElementById("letterNav").style.display = "block";
+
+      document.getElementById("letterBack").style.display = "none";
+
+    }, 1100);
+  }
+
+});
+
+function resetLetter() {
+
+  slider.value = 0;
+
+  envelope.classList.remove("open");
+
+  letterContent.classList.remove("show");
+
+  letterStage.style.display = "block";
+
+  document.getElementById("sliderRow").style.opacity = "1";
+
+  document.getElementById("letterNav").style.display = "none";
+
+  document.getElementById("letterBack").style.display = "block";
+}
+
+/* BACKGROUND MUSIC */
+
+const music = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+const video = document.getElementById("memoryVideo");
+
+let musicWasPlaying = false;
+
+music.volume = 0.45;
+
+// Try autoplay. Browsers may block audio until interaction.
+music.play().catch(() => {
+  musicToggle.textContent = "♫ Tap for music";
+});
+
+musicToggle.addEventListener("click", () => {
+
+  if (music.paused) {
+    music.play();
+    musicToggle.textContent = "♫ Music On";
+  } else {
+    music.pause();
+    musicToggle.textContent = "♫ Music Off";
+  }
+
+});
+
+// Stop background music when video plays.
+video.addEventListener("play", () => {
+
+  musicWasPlaying = !music.paused;
+
+  music.pause();
+
+});
+
+// Resume music after video finishes.
+video.addEventListener("ended", () => {
+
+  if (musicWasPlaying) {
+    music.play();
+    musicToggle.textContent = "♫ Music On";
+  }
+
+});
+
+// Resume music if video is paused before ending.
+video.addEventListener("pause", () => {
+
+  if (!video.ended && musicWasPlaying) {
+    music.play();
+  }
+
+});
+</script>
+
+</body>
+</html>
